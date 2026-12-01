@@ -235,7 +235,8 @@ input[type=range].rot::-moz-range-thumb{width:16px;height:16px;border-radius:50%
   .mr-escudo-btn{min-height:clamp(220px,34vh,320px)}
   .mr-corpo{grid-template-columns:minmax(0,1fr) 78px;grid-template-areas:"palco lado" "info info";gap:10px;padding-top:16px}
   .mr-esquerda{display:contents}
-  .mr-palco{grid-area:palco;height:clamp(400px,66vh,580px);border-radius:22px}
+  .mr-palco{grid-area:palco;height:auto;aspect-ratio:4/5;border-radius:22px}
+  .mr-foto{inset:22px 0 44px}
   .mr-info{grid-area:info}
   .mr-lado{grid-area:lado;gap:8px}
   .mr-lado-tit{display:none}
@@ -248,7 +249,7 @@ input[type=range].rot::-moz-range-thumb{width:16px;height:16px;border-radius:50%
   .mr-aba span{display:none}
   .mr-cards{grid-template-rows:none;grid-template-columns:1fr;align-content:start;gap:8px}
   .mr-card{grid-template-columns:1fr;justify-items:center;text-align:center;padding:6px 4px 8px;gap:4px;border-radius:14px}
-  .mr-card img,.mr-card.breve .mr-silueta{width:100%;height:auto;aspect-ratio:3/4}
+  .mr-card img,.mr-card.breve .mr-silueta{width:100%;height:auto;aspect-ratio:1/1;object-position:center top}
   .mr-card b{font-size:11px;line-height:1.05}
   .mr-card small{display:none}
 }
@@ -1319,7 +1320,7 @@ mountDC(Component, {"accent": "#F9CA0D", "whatsapp": "+55 21 96621-4050"}, 'app-
       { k: 'vas-heranca', nome: 'Herança Cruzmaltina', sub: 'Damasco com a cruz de malta', corpo: true },
       { k: 'vas-trama', nome: 'Trama Clara Vascaína', sub: 'Trama náutica em tom sobre tom', corpo: true }
     ] },
-    { k: 'fluminense', nome: 'Fluminense', cor: '#8A1538', estampas: [
+    { k: 'fluminense', nome: 'Fluminense', cor: '#8A1538', video: true, estampas: [
       { k: 'flu-trama', nome: 'Trama Clara', sub: 'Folhagem botânica tricolor', foto: true },
       { k: 'flu-yamato', nome: 'Yamato Tricolor', sub: 'Ilustração clássica em estilo japonês', corpo: true },
       { k: 'flu-heranca', nome: 'Herança Tricolor', sub: 'Damasco em verde e grená', corpo: true },
