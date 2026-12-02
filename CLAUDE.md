@@ -16,6 +16,7 @@ Landing page estática da **Marol Store** (camisas personalizadas). Tudo está e
 
 ## Estrutura da página
 - Menu flutuante com ícones: Uniformes de time · Eventos · Dia a dia (submenu: Coleção Samba, Baterias Cariocas, Maiores do Rio) · Simulador.
+- **Banner "Nova linha"** (logo abaixo do menu, antes do hero): destaca a coleção Maiores do Rio com os 4 modelos principais; o botão leva a `#dia-maiores` e tocar num modelo abre a vitrine do clube. Estilos em `<style id="estilos-banner">`, script "Banner Nova linha" no fim.
 - **01 Uniformes de time** (`#times`): banner, animação do chute (scroll), selo Marol Sports.
 - **02 Eventos** (`#eventos`): 2.1 Festas (camisa 360º com 8 fotos), 2.2 Corridas, 2.3 Eventos escolares com 3 abas interativas (Olimpíadas IEGC, Arraiá do CEC, Feiras e mostras — camisas recortadas e inclinadas).
 - **03 Dia a dia** (`#dia-a-dia`): 3.1 Coleção Samba (`#dia-samba`, Batucada Raiz), 3.2 **Coleção Baterias Cariocas** (`#dia-baterias`), 3.3 **Coleção Maiores do Rio** (`#dia-maiores`), modelagens.
