@@ -235,7 +235,8 @@ input[type=range].rot::-moz-range-thumb{width:16px;height:16px;border-radius:50%
   .mr-escudo-btn{min-height:clamp(220px,34vh,320px)}
   .mr-corpo{grid-template-columns:minmax(0,1fr) 78px;grid-template-areas:"palco lado" "info info";gap:10px;padding-top:16px}
   .mr-esquerda{display:contents}
-  .mr-palco{grid-area:palco;height:clamp(400px,66vh,580px);border-radius:22px}
+  .mr-palco{grid-area:palco;height:auto;aspect-ratio:4/5;border-radius:22px}
+  .mr-foto{inset:22px 0 44px}
   .mr-info{grid-area:info}
   .mr-lado{grid-area:lado;gap:8px}
   .mr-lado-tit{display:none}
@@ -248,7 +249,7 @@ input[type=range].rot::-moz-range-thumb{width:16px;height:16px;border-radius:50%
   .mr-aba span{display:none}
   .mr-cards{grid-template-rows:none;grid-template-columns:1fr;align-content:start;gap:8px}
   .mr-card{grid-template-columns:1fr;justify-items:center;text-align:center;padding:6px 4px 8px;gap:4px;border-radius:14px}
-  .mr-card img,.mr-card.breve .mr-silueta{width:100%;height:auto;aspect-ratio:3/4}
+  .mr-card img,.mr-card.breve .mr-silueta{width:100%;height:auto;aspect-ratio:1/1;object-position:center top}
   .mr-card b{font-size:11px;line-height:1.05}
   .mr-card small{display:none}
 }
@@ -1301,28 +1302,28 @@ mountDC(Component, {"accent": "#F9CA0D", "whatsapp": "+55 21 96621-4050"}, 'app-
   // por clube: a estampa que o modelo veste vem primeiro (foto = modelo-<clube>.webp);
   // as outras usam os mockups <k>-frente.webp / <k>-costas.webp
   var CLUBES = [
-    { k: 'flamengo', nome: 'Flamengo', cor: '#C8102E', estampas: [
-      { k: 'fla-heranca', nome: 'Herança', sub: 'Damasco botânico', foto: true },
-      { k: 'fla-yamato', nome: 'Yamato-e', sub: 'O urubu em estilo japonês', corpo: true },
+    { k: 'flamengo', nome: 'Flamengo', cor: '#C8102E', video: true, estampas: [
+      { k: 'fla-heranca', nome: 'Liberta', sub: 'Comemorativa às conquistas da Libertadores', foto: true },
+      { k: 'fla-yamato', nome: 'Velha Guarda', sub: 'Estilo clássico que relembra as origens do clube', corpo: true },
       { k: 'fla-plumagem', nome: 'Plumagem clara', sub: 'Penas em tom sobre tom', corpo: true },
       { k: 'fla-territorio', nome: 'Território rubro', sub: 'Linhas topográficas', corpo: true }
     ] },
     { k: 'botafogo', nome: 'Botafogo', cor: '#DADADA', video: true, estampas: [
-      { k: 'bot-yamato', nome: 'Yamato-e · Garrincha', sub: 'Tributo a Garrincha em pintura japonesa', foto: true },
-      { k: 'bot-heranca', nome: 'Herança alvinegra', sub: 'Damasco em preto e cinza', corpo: true },
+      { k: 'bot-yamato', nome: 'Velha Guarda · Garrincha', sub: 'Estilo clássico que relembra as origens do clube', foto: true },
+      { k: 'bot-heranca', nome: 'Liberta alvinegra', sub: 'Comemorativa à conquista da Libertadores', corpo: true },
       { k: 'bot-trama', nome: 'Trama Clara da Estrela', sub: 'A estrela em tom sobre tom', corpo: true },
       { k: 'bot-territorio', nome: 'Território Alvinegro', sub: 'Listras e linhas topográficas', corpo: true }
     ] },
     { k: 'vasco', nome: 'Vasco', cor: '#DADADA', estampas: [
       { k: 'vas-territorio', nome: 'Território da Colina', sub: 'A faixa e São Januário', foto: true },
-      { k: 'vas-yamato', nome: 'Yamato vascaíno', sub: 'A caravela em estilo japonês', corpo: true },
-      { k: 'vas-heranca', nome: 'Herança Cruzmaltina', sub: 'Damasco com a cruz de malta', corpo: true },
+      { k: 'vas-yamato', nome: 'Velha Guarda vascaína', sub: 'Estilo clássico que relembra as origens do clube', corpo: true },
+      { k: 'vas-heranca', nome: 'Liberta Cruzmaltina', sub: 'Comemorativa à conquista da Libertadores', corpo: true },
       { k: 'vas-trama', nome: 'Trama Clara Vascaína', sub: 'Trama náutica em tom sobre tom', corpo: true }
     ] },
-    { k: 'fluminense', nome: 'Fluminense', cor: '#8A1538', estampas: [
+    { k: 'fluminense', nome: 'Fluminense', cor: '#8A1538', video: true, estampas: [
       { k: 'flu-trama', nome: 'Trama Clara', sub: 'Folhagem botânica tricolor', foto: true },
-      { k: 'flu-yamato', nome: 'Yamato Tricolor', sub: 'Ilustração clássica em estilo japonês', corpo: true },
-      { k: 'flu-heranca', nome: 'Herança Tricolor', sub: 'Damasco em verde e grená', corpo: true },
+      { k: 'flu-yamato', nome: 'Velha Guarda Tricolor', sub: 'Estilo clássico que relembra as origens do clube', corpo: true },
+      { k: 'flu-heranca', nome: 'Liberta Tricolor', sub: 'Comemorativa à conquista da Libertadores', corpo: true },
       { k: 'flu-territorio', nome: 'Território Tricolor', sub: 'Verde e grená em linhas topográficas', corpo: true }
     ] }
   ];
