@@ -336,6 +336,46 @@ input[type=range].rot::-moz-range-thumb{width:16px;height:16px;border-radius:50%
   .nb-fotos a{width:42%}.nb-p3{width:50%!important}
   .nb-p1{left:15%}.nb-p2{left:34%}.nb-p3{left:57%}.nb-p4{left:85%}
 }
+
+/* carrossel do topo: slides empilhados na mesma célula; troca por opacidade */
+.nbc{position:relative;display:grid;isolation:isolate}
+.nbc>.nb{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s}
+.nbc>.nb.ativo{opacity:1;visibility:visible;transition:opacity .8s ease}
+.nb:not(.ativo) .nb-txt,.nb:not(.ativo) .nb-fotos a{animation:none}
+.nbc-seta{position:absolute;top:50%;z-index:6;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:rgba(10,11,13,.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s,border-color .2s,transform .2s}
+.nbc-seta:hover{background:#F9CA0D;border-color:#F9CA0D;color:#0A0B0D;transform:scale(1.06)}
+.nbc-ant{left:14px}.nbc-prox{right:14px;background:#F9CA0D;border-color:#F9CA0D;color:#0A0B0D;box-shadow:0 8px 24px rgba(249,202,13,.35)}
+.nbc-pontos{position:absolute;left:50%;bottom:16px;z-index:6;transform:translateX(-50%);display:flex;gap:8px}
+.nbc-pontos button{width:38px;height:14px;padding:4px 0;border:0;background:none;cursor:pointer}
+.nbc-pontos i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden;position:relative}
+.nbc-pontos [aria-current="true"] i::after{content:'';position:absolute;inset:0;background:#F9CA0D;transform-origin:left;animation:nbc-tempo 6s linear both}
+.nbc.parado .nbc-pontos [aria-current="true"] i::after{animation:none}
+@keyframes nbc-tempo{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* slide 2: Baterias Cariocas, clima de carnaval */
+.nb-samba{border-top:3px solid transparent;border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#D61F26,#F9CA0D,#007A33,#1F4FD1,#DA1884,#D61F26) 1;
+  background:radial-gradient(45% 70% at 12% 15%,rgba(0,122,51,.55),transparent 70%),radial-gradient(40% 60% at 92% 20%,rgba(31,79,209,.55),transparent 70%),radial-gradient(55% 70% at 62% 105%,rgba(214,31,38,.6),transparent 70%),radial-gradient(35% 50% at 40% 60%,rgba(218,24,132,.35),transparent 70%),#170a24}
+.nb-samba::before{background:repeating-linear-gradient(115deg,transparent 0 70px,rgba(255,255,255,.04) 70px 73px)}
+.nb-samba::after{left:62%;background:radial-gradient(closest-side,rgba(255,215,120,.25),transparent)}
+.ns-tag{border-color:#fff;color:#fff}.ns-tag i{background:#F9CA0D}
+.ns-script{font-family:'Yellowtail',cursive;font-style:normal!important;font-weight:400;text-transform:none;font-size:1.05em;line-height:.9;letter-spacing:0;color:#F9CA0D;margin-top:-.08em;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+.nb-samba .nb-sub b{color:#fff}
+.ns-leque a{width:30%;height:74%;transform:translateX(-50%) rotate(var(--r));transform-origin:50% 100%}
+.ns-leque img{filter:drop-shadow(0 20px 26px rgba(0,0,0,.55))}
+.ns-c1{left:16%;bottom:2%!important;z-index:1}.ns-c2{left:33%;bottom:5%!important;z-index:2}.ns-c3{left:52%;z-index:4;height:90%!important;width:36%!important}.ns-c4{left:71%;bottom:5%!important;z-index:2}.ns-c5{left:88%;bottom:2%!important;z-index:1}
+.ns-leque a:hover img{transform:translateY(-10px) scale(1.04)}
+.ns-confete{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.ns-confete i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;opacity:.85;animation:ns-cai linear infinite}
+.ns-confete i:nth-child(5n+1){background:#F9CA0D}.ns-confete i:nth-child(5n+2){background:#D61F26}.ns-confete i:nth-child(5n+3){background:#1FB25A}.ns-confete i:nth-child(5n+4){background:#3B7BFF}.ns-confete i:nth-child(5n){background:#FF4FA8}
+.ns-confete i:nth-child(1){left:4%;animation-duration:7s;animation-delay:-1s}.ns-confete i:nth-child(2){left:11%;animation-duration:9s;animation-delay:-4s}.ns-confete i:nth-child(3){left:19%;animation-duration:8s;animation-delay:-2s}.ns-confete i:nth-child(4){left:27%;animation-duration:10s;animation-delay:-6s}.ns-confete i:nth-child(5){left:35%;animation-duration:7.5s;animation-delay:-3s}.ns-confete i:nth-child(6){left:43%;animation-duration:9.5s;animation-delay:-7s}.ns-confete i:nth-child(7){left:51%;animation-duration:8.5s;animation-delay:-5s}.ns-confete i:nth-child(8){left:59%;animation-duration:7s;animation-delay:-2.5s}.ns-confete i:nth-child(9){left:66%;animation-duration:10s;animation-delay:-8s}.ns-confete i:nth-child(10){left:73%;animation-duration:8s;animation-delay:-1.5s}.ns-confete i:nth-child(11){left:80%;animation-duration:9s;animation-delay:-5.5s}.ns-confete i:nth-child(12){left:87%;animation-duration:7.5s;animation-delay:-3.5s}.ns-confete i:nth-child(13){left:93%;animation-duration:9.5s;animation-delay:-6.5s}.ns-confete i:nth-child(14){left:98%;animation-duration:8s;animation-delay:-4.5s}
+@keyframes ns-cai{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(780px) rotate(720deg)}}
+@media (min-width:861px){.nbc .nb-in{padding-left:84px;padding-right:84px}}
+@media (max-width:860px){
+  .nbc-seta{width:42px;height:42px;margin-top:-21px;top:auto;bottom:22%}
+  .nbc-ant{left:8px}.nbc-prox{right:8px}
+  .nbc-pontos{bottom:10px}
+  .ns-leque a{width:38%}.ns-c3{width:44%!important}
+  .ns-c1{left:14%}.ns-c2{left:31%}.ns-c3{left:50%}.ns-c4{left:69%}.ns-c5{left:86%}
+}
 </style>
 </head>
 <body>
@@ -371,8 +411,9 @@ input[type=range].rot::-moz-range-thumb{width:16px;height:16px;border-radius:50%
     </nav>
   </header>
 
-  <!-- BANNER: Nova linha Maiores do Rio (abre a coleção; tocar num clube abre a vitrine dele) -->
-  <section class="nb" aria-label="Nova linha: coleção Maiores do Rio">
+  <!-- BANNER do topo: carrossel (troca a cada 6 s; setas e bolinhas). Slide 1 = Nova linha Maiores do Rio; slide 2 = Baterias Cariocas -->
+  <section class="nbc" aria-roledescription="carrossel" aria-label="Destaques">
+  <div class="nb ativo" role="group" aria-roledescription="slide" aria-label="1 de 2: Nova linha, coleção Maiores do Rio">
     <div class="nb-faixa" aria-hidden="true"><div><span>Nova linha</span><span>Lançamento</span><span>Maiores do Rio</span><span>Nova linha</span><span>Lançamento</span><span>Maiores do Rio</span><span>Nova linha</span><span>Lançamento</span><span>Maiores do Rio</span><span>Nova linha</span><span>Lançamento</span><span>Maiores do Rio</span></div></div>
     <div class="nb-in">
       <div class="nb-txt">
@@ -388,6 +429,28 @@ input[type=range].rot::-moz-range-thumb{width:16px;height:16px;border-radius:50%
         <a href="#dia-maiores" data-clube="0" class="nb-p3" style="--d:0s" aria-label="Ver as camisas do Flamengo"><img src="assets/maiores/modelo-flamengo.webp" alt="Modelo vestindo a camisa Liberta do Flamengo" fetchpriority="high"></a>
       </div>
     </div>
+  </div>
+  <div class="nb nb-samba" role="group" aria-roledescription="slide" aria-label="2 de 2: Coleção Baterias Cariocas" aria-hidden="true">
+    <div class="ns-confete" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="nb-in">
+      <div class="nb-txt">
+        <span class="nb-tag ns-tag"><i></i>Coleção · 11 escolas campeãs</span>
+        <h2 class="nb-tit">Baterias <em class="ns-script">Cariocas</em></h2>
+        <p class="nb-sub">O samba no peito o ano inteiro. Linha <b>Legado</b>, que homenageia o enredo campeão de cada escola, e <b>Paixão pelo Samba</b>, pra vestir o amor pela sua escola.</p>
+        <a class="nb-cta" href="#dia-baterias">Escolher minha escola<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </div>
+      <div class="nb-fotos ns-leque">
+        <a href="#dia-baterias" data-escola="Portela" class="ns-c1" style="--d:.1s;--r:-16deg" aria-label="Ver a camisa da Portela"><img src="assets/baterias/tabajara-f.webp" alt="Camisa Legado da Portela" loading="lazy"></a>
+        <a href="#dia-baterias" data-escola="Mangueira" class="ns-c2" style="--d:.2s;--r:-8deg" aria-label="Ver a camisa da Mangueira"><img src="assets/baterias/tamborim-f.webp" alt="Camisa Legado da Mangueira" loading="lazy"></a>
+        <a href="#dia-baterias" data-escola="Beija-Flor" class="ns-c4" style="--d:.2s;--r:8deg" aria-label="Ver a camisa da Beija-Flor"><img src="assets/baterias/soberana-f.webp" alt="Camisa Legado da Beija-Flor" loading="lazy"></a>
+        <a href="#dia-baterias" data-escola="Viradouro" class="ns-c5" style="--d:.1s;--r:16deg" aria-label="Ver a camisa da Viradouro"><img src="assets/baterias/furacao-f.webp" alt="Camisa Legado da Viradouro" loading="lazy"></a>
+        <a href="#dia-baterias" data-escola="Salgueiro" class="ns-c3" style="--d:0s;--r:0deg" aria-label="Ver a camisa do Salgueiro"><img src="assets/baterias/furiosa-f.webp" alt="Camisa Legado do Salgueiro" loading="lazy"></a>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="nbc-seta nbc-ant" aria-label="Banner anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+  <button type="button" class="nbc-seta nbc-prox" aria-label="Próximo banner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+  <div class="nbc-pontos" role="group" aria-label="Escolher banner"><button type="button" aria-label="Banner 1: Maiores do Rio" aria-current="true"><i></i></button><button type="button" aria-label="Banner 2: Baterias Cariocas"><i></i></button></div>
   </section>
 
   <!-- HERO -->
@@ -1725,6 +1788,48 @@ mountDC(Component, {"accent": "#F9CA0D", "whatsapp": "+55 21 96621-4050"}, 'app-
 })();
 </script>
 <script>
+// Carrossel do topo: troca sozinho a cada 6 s; setas e bolinhas trocam na hora e reiniciam a contagem
+(function () {
+  var c = document.querySelector('.nbc'); if (!c) return;
+  var slides = c.querySelectorAll(':scope > .nb'), pontos = c.querySelectorAll('.nbc-pontos button');
+  var atual = 0, timer = null, TEMPO = 6000;
+  function ir(n) {
+    atual = (n + slides.length) % slides.length;
+    slides.forEach(function (s, i) { s.classList.toggle('ativo', i === atual); s.setAttribute('aria-hidden', String(i !== atual)); });
+    pontos.forEach(function (p, i) { p.setAttribute('aria-current', String(i === atual)); });
+    reiniciar();
+  }
+  function reiniciar() {
+    clearTimeout(timer);
+    // reinicia a barrinha de tempo da bolinha ativa
+    var b = c.querySelector('.nbc-pontos [aria-current="true"] i'); if (b) { b.style.display = 'none'; void b.offsetWidth; b.style.display = ''; }
+    timer = setTimeout(function () { ir(atual + 1); }, TEMPO);
+  }
+  c.querySelector('.nbc-prox').addEventListener('click', function () { ir(atual + 1); });
+  c.querySelector('.nbc-ant').addEventListener('click', function () { ir(atual - 1); });
+  pontos.forEach(function (p, i) { p.addEventListener('click', function () { ir(i); }); });
+  // arrastar para o lado no celular
+  var x0 = null;
+  c.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  c.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) ir(atual + (dx < 0 ? 1 : -1)); });
+  // pausa quando a aba fica escondida
+  document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else reiniciar(); });
+  reiniciar();
+})();
+
+// Banner das Baterias: tocar numa camisa leva à coleção, na linha Legado, já com a escola escolhida
+document.querySelectorAll('.ns-leque [data-escola]').forEach(function (a) {
+  a.addEventListener('click', function (ev) {
+    var sec = document.getElementById('dia-baterias'); if (!sec) return;
+    var opt = [].slice.call(sec.querySelectorAll('.bat-opt')).filter(function (o) { return o.textContent.indexOf(a.dataset.escola) >= 0; })[0];
+    if (!opt) return;
+    ev.preventDefault();
+    var leg = sec.querySelector('.bat-line'); if (leg && leg.getAttribute('aria-pressed') !== 'true') leg.click();
+    opt.click();
+    sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
 // Banner "Nova linha": tocar num modelo leva à coleção e abre a vitrine daquele clube
 document.querySelectorAll('.nb-fotos [data-clube]').forEach(function (a) {
   a.addEventListener('click', function (ev) {
