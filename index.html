@@ -564,7 +564,7 @@ input[type=range].rot::-moz-range-thumb{width:16px;height:16px;border-radius:50%
   <!-- ========== 01 UNIFORMES DE TIME ========== -->
   <section id="times" ref="{{r.times}}" style="position: relative; background: #07120C; border-top: 1px solid #16301F; overflow: clip">
     <!-- KICK: scroll-driven scene -->
-    <div ref="{{r.kick}}" style="position: relative; height: 360vh">
+    <div ref="{{r.kick}}" style="position: relative; height: 282vh">
       <div style="position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 72px 0 24px; box-sizing: border-box; overflow: hidden">
         <div style="position: relative; width: min(100%, calc((100vh - 150px) * 16 / 9)); aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: clamp(0px, 2vw, 28px); background: linear-gradient(180deg, #05070d 0%, #0c1424 45%, #13213a 61%, #0d3a20 62%, #0f5a2e 100%)">
           <div style="position: absolute; inset: 0; transform: scale({{kick.zoom}}); transform-origin: 62% 40%">
@@ -1286,7 +1286,8 @@ class Component extends DCLogic {
       var kel = self.els.kick;
       if (kel) {
         var kr = kel.getBoundingClientRect();
-        var kp = clamp(-kr.top / Math.max(1, kr.height - vh), 0, 1);
+        // a animação acaba em ~0,68; o fim da rolagem chega em 0,72 (sobra só um respiro curto com a mensagem final)
+        var kp = clamp(-kr.top / Math.max(1, kr.height - vh), 0, 1) * 0.72;
         if (Math.abs(kp - st.kick) > 0.0008) { upd.kick = kp; changed = true; }
       }
       var now = performance.now(), dt = self.lastT ? Math.min(0.05, (now - self.lastT) / 1000) : 0.016; self.lastT = now;
