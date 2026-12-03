@@ -39,7 +39,8 @@ Landing page estática da **Marol Store** (camisas personalizadas). Tudo está e
 - Mockups de camisa em fundo bege (frente | costas lado a lado): recortar com `tools/recorte_mockup_bege.py <png> <saída>` (`--sombra` tira a sombra cinza embaixo de barras escuras, não usar em camisas de barra clara; `--grabcut` para fundo com degradê/vinheta ou quando sobra o título grudado na camisa).
 - Vídeo da coleção ao fundo do escudo na abertura: `video: true` no clube + `assets/maiores/video-<clube>.mp4` e `.jpg` (capa). Os 4 clubes têm vídeo: Botafogo (3 vídeos de campanha juntos, 23 s), Flamengo, Fluminense e Vasco (8 s, verticais); sem som, `.webm` de reserva. Cartões da abertura altos (~56vh) para o vídeo preencher a tela.
 - As 16 estampas têm foto vestida, cortada logo abaixo da barra da camisa (da cintura pra cima) (principal = `modelo-<clube>.webp`, demais = `corpo-<k>.webp`). Originais das fotos em `originais/maiores-do-rio/vestidas/`.
-- Todas as 16 estampas no ar. Estampa vestida pelo modelo: Flamengo Liberta, Botafogo Velha Guarda (Garrincha), Vasco Território da Colina, Fluminense Trama Clara.
+- Flamengo: nomes padronizados "Liberta - Rubro Negro", "Velha Guarda - Rubro Negro", "Plumagem clara - Rubro Negro" e "Território Rubro Negro".
+- Todas as 16 estampas no ar. Estampa vestida pelo modelo: Flamengo Liberta (Tetracampeão 4), Botafogo Velha Guarda (Garrincha), Vasco Território da Colina, Fluminense Trama Clara.
 
 ## Imagens
 - O dono manda mockups frente+costas lado a lado com **fundo verde liso**; recorte com `tools/recorte_fundo_verde.py` (corta o cabeçalho e o rodapé com os nomes "FRENTE/COSTAS"; mockups sem esses nomes, como os da Legado de nov/2026, usam `--sem-legenda`, senão a gola e a barra saem cortadas).
