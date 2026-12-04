@@ -10,7 +10,7 @@ Landing page estática da **Marol Store** (camisas personalizadas). Tudo está e
 ## Marca
 - Marca principal: **Marol Store** (`assets/marol-store.png`, favicon `assets/favicon-store.png`).
 - **Marol Sports** (`assets/selo-branco.png`, `assets/logo-branco.png`) é só o segmento de **uniformes esportivos de time** — aparece apenas na seção 01 e no cartão "Uniformes de time". Eventos e Dia a dia não levam o selo.
-- WhatsApp: +55 21 96621-4050 (mensagens começam com "Olá, Marol Store!"). Instagram @marolstore2.
+- WhatsApp: +55 21 99090-1418 (mensagens começam com "Olá, Marol Store!"). Instagram @marolstore2.
 - Simulador (externo, branch `simulador`, projeto `simuladormarol` na Vercel): https://simuladormarol.vercel.app/ (menu do topo e seção de times).
 - Cor de destaque: amarelo `#F9CA0D`; fontes Barlow / Barlow Condensed / Yellowtail (Google Fonts).
 
@@ -20,7 +20,8 @@ Landing page estática da **Marol Store** (camisas personalizadas). Tudo está e
 - **Banner "Nova linha"** (logo abaixo do menu, antes do hero): lançamento da coleção Maiores do Rio, com faixa amarela correndo "Nova linha · Lançamento", bordas amarelas, fundo grená e os 4 modelos grandes (a do Flamengo no centro, à frente); o botão leva a `#dia-maiores` e tocar num modelo abre a vitrine do clube. Estilos em `<style id="estilos-banner">`, script "Banner Nova linha" no fim.
 - **01 Uniformes de time** (`#times`): banner, animação do chute (scroll), selo Marol Sports.
 - **02 Eventos** (`#eventos`): 2.1 Festas (camisa 360º com 8 fotos), 2.2 Corridas, 2.3 Eventos escolares com 3 abas interativas (Olimpíadas IEGC, Arraiá do CEC, Feiras e mostras — camisas recortadas e inclinadas).
-- **03 Dia a dia** (`#dia-a-dia`): 3.1 Coleção Samba (`#dia-samba`, Batucada Raiz), 3.2 **Coleção Baterias Cariocas** (`#dia-baterias`), 3.3 **Coleção Maiores do Rio** (`#dia-maiores`), modelagens.
+- **03 Dia a dia** (`#dia-a-dia`): 3.1 Coleção Samba (`#dia-samba`, Batucada Raiz), 3.2 **Coleção Baterias Cariocas** (`#dia-baterias`), 3.3 **Coleção Maiores do Rio** (`#dia-maiores`).
+- **Modelagens** (`#modelagens`, seção própria e neutra antes do "Como criamos"): Oversized, Unissex e Feminina valem para as camisas personalizadas (times, eventos, Samba, Baterias); deixa claro que a Maiores do Rio é só oversized (o Maiores do Rio também tem o selo "Modelagem única: oversized").
 - "Como criamos sua camisa", CTA final, rodapé.
 
 ## Baterias Cariocas
