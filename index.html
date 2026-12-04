@@ -849,6 +849,33 @@ input[type=range].rot::-moz-range-thumb{width:16px;height:16px;border-radius:50%
       </div>
     </div>
 
+    <!-- 2.4 Modelagens: escolha de modelagem vale para as camisas de eventos; as coleções do Dia a dia são todas oversized -->
+    <div id="modelagens" style="scroll-margin-top: 80px; border-top: 1px solid #18213A; max-width: 1192px; margin: 0 auto"></div>
+    <div ref="{{r.model}}" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 40px 24px 104px; display: flex; flex-direction: column; gap: 28px">
+      <div class="rv {{cls.model}}" style="display: flex; flex-direction: column; gap: 14px">
+        <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: {{accent}}">2.4 · Modelagens para eventos</span>
+        <h2 class="rv {{cls.model}}" style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; text-transform: uppercase; font-size: clamp(36px, 4.4vw, 56px); line-height: .95">A modelagem que <span style="color: {{accent}}">combina com você</span></h2>
+        <p style="margin: 0; max-width: 760px; font-size: 17px; line-height: 1.6; color: #C9CDD3">Nas <b style="color: #F4F5F2">camisas de eventos</b> (festas, corridas e eventos escolares) você escolhe a modelagem que combina com a sua turma. Já as coleções do <b style="color: #F4F5F2">Dia a dia</b> (Samba, Baterias Cariocas e Maiores do Rio) são todas em <b style="color: {{accent}}">oversized</b>.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px">
+        <div class="rv {{cls.model}}" style="transition-delay: .05s; display: flex; flex-direction: column; gap: 16px; padding: 30px; border-radius: 24px; background: #0E1528; border: 1px solid #1E2A48">
+          <svg width="88" height="88" viewBox="0 0 120 120" fill="none" stroke="{{accent}}" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M38 14 L20 20 L4 44 L18 56 L26 50 L24 108 L96 108 L94 50 L102 56 L116 44 L100 20 L82 14 Q60 28 38 14 Z"></path></svg>
+          <strong style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1">Oversized</strong>
+          <span style="font-size: 16px; line-height: 1.6; color: #A3A8B0">Corte amplo e visual descontraído.</span>
+        </div>
+        <div class="rv {{cls.model}}" style="transition-delay: .17s; display: flex; flex-direction: column; gap: 16px; padding: 30px; border-radius: 24px; background: #0E1528; border: 1px solid #1E2A48">
+          <svg width="88" height="88" viewBox="0 0 120 120" fill="none" stroke="{{accent}}" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M40 14 L28 18 L10 32 L20 48 L30 42 L30 106 L90 106 L90 42 L100 48 L110 32 L92 18 L80 14 Q60 28 40 14 Z"></path></svg>
+          <strong style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1">Unissex</strong>
+          <span style="font-size: 16px; line-height: 1.6; color: #A3A8B0">Versátil para diferentes estilos.</span>
+        </div>
+        <div class="rv {{cls.model}}" style="transition-delay: .29s; display: flex; flex-direction: column; gap: 16px; padding: 30px; border-radius: 24px; background: #0E1528; border: 1px solid #1E2A48">
+          <svg width="88" height="88" viewBox="0 0 120 120" fill="none" stroke="{{accent}}" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M42 14 L32 18 L16 30 L24 44 L34 38 Q30 60 37 72 Q33 90 35 106 L85 106 Q87 90 83 72 Q90 60 86 38 L96 44 L104 30 L88 18 L78 14 Q60 28 42 14 Z"></path></svg>
+          <strong style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1">Feminina</strong>
+          <span style="font-size: 16px; line-height: 1.6; color: #A3A8B0">Modelagem própria e conforto para diversas ocasiões.</span>
+        </div>
+      </div>
+      <p class="rv {{cls.model}}" style="margin: 0; padding: 26px 28px; border-radius: 22px; border: 1px solid #1E2A48; background: #0E1528; font-size: 17px; line-height: 1.65; color: #C9CDD3">Trabalhamos com opções de tecido como <strong style="color: #F4F5F2">Helanca Light</strong> e <strong style="color: #F4F5F2">Dryfit</strong>, escolhidas conforme a proposta de cada projeto, com atenção à qualidade da impressão, à definição dos desenhos e ao acabamento.</p>
+    </div>
   </section>
 
   <!-- ========== 03 DIA A DIA ========== -->
@@ -864,6 +891,7 @@ input[type=range].rot::-moz-range-thumb{width:16px;height:16px;border-radius:50%
         <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; text-transform: uppercase; font-size: clamp(52px, 7vw, 104px); line-height: 0.88">Sai do evento.<br><span style="color: {{accent}}">Vai pra rua.</span></h2>
       </div>
       <div class="rv-r {{cls.dia}}" style="display: flex; flex-direction: column; gap: 16px">
+        <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: #F9CA0D; color: #0A0B0D; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase"><svg width="15" height="15" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round" aria-hidden="true"><path d="M38 14 L20 20 L4 44 L18 56 L26 50 L24 108 L96 108 L94 50 L102 56 L116 44 L100 20 L82 14 Q60 28 38 14Z"></path></svg>Todas as coleções em oversized</span>
         <h3 style="margin: 0; font-size: 22px; font-weight: 700">Linha premium para o dia a dia</h3>
         <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #D3BEC2">Confortáveis e estilosas, nossas camisas premium combinam estampas marcantes e cuidado no acabamento para acompanhar você muito além dos eventos.</p>
       </div>
@@ -992,35 +1020,6 @@ input[type=range].rot::-moz-range-thumb{width:16px;height:16px;border-radius:50%
       </div>
     </div>
 
-  </section>
-
-  <!-- MODELAGENS: valem para as camisas personalizadas (times, eventos, Samba, Baterias). A Maiores do Rio é só oversized -->
-  <section id="modelagens" style="position: relative; background: #0A0B0D; border-top: 1px solid #1C1F24">
-    <div ref="{{r.model}}" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 96px 24px 24px; display: flex; flex-direction: column; gap: 28px">
-      <div class="rv {{cls.model}}" style="display: flex; flex-direction: column; gap: 14px">
-        <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: {{accent}}">Camisas personalizadas</span>
-        <h2 class="rv {{cls.model}}" style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; text-transform: uppercase; font-size: clamp(36px, 4.4vw, 56px); line-height: .95">A modelagem que <span style="color: {{accent}}">combina com você</span></h2>
-        <p style="margin: 0; max-width: 760px; font-size: 17px; line-height: 1.6; color: #C9CDD3">Nos <b style="color: #F4F5F2">uniformes de time</b>, nas <b style="color: #F4F5F2">camisas de eventos</b> e nas coleções <b style="color: #F4F5F2">Samba</b> e <b style="color: #F4F5F2">Baterias Cariocas</b>, você escolhe a modelagem. A coleção <b style="color: #F4F5F2">Maiores do Rio</b> é feita só em <b style="color: {{accent}}">oversized</b>.</p>
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px">
-        <div class="rv {{cls.model}}" style="transition-delay: .05s; display: flex; flex-direction: column; gap: 16px; padding: 30px; border-radius: 24px; background: #14161A; border: 1px solid #22252B">
-          <svg width="88" height="88" viewBox="0 0 120 120" fill="none" stroke="{{accent}}" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M38 14 L20 20 L4 44 L18 56 L26 50 L24 108 L96 108 L94 50 L102 56 L116 44 L100 20 L82 14 Q60 28 38 14 Z"></path></svg>
-          <strong style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1">Oversized</strong>
-          <span style="font-size: 16px; line-height: 1.6; color: #A3A8B0">Corte amplo e visual descontraído.</span>
-        </div>
-        <div class="rv {{cls.model}}" style="transition-delay: .17s; display: flex; flex-direction: column; gap: 16px; padding: 30px; border-radius: 24px; background: #14161A; border: 1px solid #22252B">
-          <svg width="88" height="88" viewBox="0 0 120 120" fill="none" stroke="{{accent}}" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M40 14 L28 18 L10 32 L20 48 L30 42 L30 106 L90 106 L90 42 L100 48 L110 32 L92 18 L80 14 Q60 28 40 14 Z"></path></svg>
-          <strong style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1">Unissex</strong>
-          <span style="font-size: 16px; line-height: 1.6; color: #A3A8B0">Versátil para diferentes estilos.</span>
-        </div>
-        <div class="rv {{cls.model}}" style="transition-delay: .29s; display: flex; flex-direction: column; gap: 16px; padding: 30px; border-radius: 24px; background: #14161A; border: 1px solid #22252B">
-          <svg width="88" height="88" viewBox="0 0 120 120" fill="none" stroke="{{accent}}" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M42 14 L32 18 L16 30 L24 44 L34 38 Q30 60 37 72 Q33 90 35 106 L85 106 Q87 90 83 72 Q90 60 86 38 L96 44 L104 30 L88 18 L78 14 Q60 28 42 14 Z"></path></svg>
-          <strong style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1">Feminina</strong>
-          <span style="font-size: 16px; line-height: 1.6; color: #A3A8B0">Modelagem própria e conforto para diversas ocasiões.</span>
-        </div>
-      </div>
-      <p class="rv {{cls.model}}" style="margin: 0; padding: 26px 28px; border-radius: 22px; border: 1px solid #2A2E35; background: #14161A; font-size: 17px; line-height: 1.65; color: #C9CDD3">Trabalhamos com opções de tecido como <strong style="color: #F4F5F2">Helanca Light</strong> e <strong style="color: #F4F5F2">Dryfit</strong>, escolhidas conforme a proposta de cada projeto, com atenção à qualidade da impressão, à definição dos desenhos e ao acabamento.</p>
-    </div>
   </section>
 
   <!-- SELO + COMO FUNCIONA -->
