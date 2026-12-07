@@ -41,6 +41,8 @@ Landing page estática da **Marol Store** (camisas personalizadas). Tudo está e
 - Mockups de camisa em fundo bege (frente | costas lado a lado): recortar com `tools/recorte_mockup_bege.py <png> <saída>` (`--sombra` tira a sombra cinza embaixo de barras escuras, não usar em camisas de barra clara; `--grabcut` para fundo com degradê/vinheta ou quando sobra o título grudado na camisa).
 - Vídeo da coleção ao fundo do escudo na abertura: `video: true` no clube + `assets/maiores/video-<clube>.mp4` e `.jpg` (capa). Os 4 clubes têm vídeo: Botafogo (3 vídeos de campanha juntos, 23 s), Flamengo, Fluminense e Vasco (8 s, verticais); sem som, `.webm` de reserva. Cartões da abertura altos (~56vh) para o vídeo preencher a tela.
 - As 16 estampas têm foto vestida, cortada logo abaixo da barra da camisa (da cintura pra cima) (principal = `modelo-<clube>.webp`, demais = `corpo-<k>.webp`). Originais das fotos em `originais/maiores-do-rio/vestidas/`.
+- Vasco: nomes com "Cruz Maltina" (Velha Guarda Cruz Maltina, Liberta Cruz Maltina, Trama Clara Cruz Maltina).
+- **Nome e número personalizáveis** (só no Maiores do Rio; Baterias não tem personalização): selo na abertura, destaque `.mr-perso` na vitrine (botão Ver costas), selo "Seu nome · Seu número" sobre a foto na vista Costas e o WhatsApp já pede nome e número.
 - Flamengo: nomes padronizados "Liberta - Rubro Negro", "Velha Guarda - Rubro Negro", "Plumagem clara - Rubro Negro" e "Território Rubro Negro".
 - Todas as 16 estampas no ar. Estampa vestida pelo modelo: Flamengo Liberta (Tetracampeão 4), Botafogo Velha Guarda (Garrincha), Vasco Território da Colina, Fluminense Trama Clara.
 
