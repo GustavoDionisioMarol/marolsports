@@ -263,6 +263,87 @@ input[type=range].rot::-moz-range-thumb{width:16px;height:16px;border-radius:50%
   .mr-card b{font-size:11px;line-height:1.05}
   .mr-card small{display:none}
 }
+/* edição especial (Mundial 81): vitrine dourada, pontos na camisa e destaques em DTF Têxtil */
+.mr,.mr-dtf{--mr-ouro:#E8C46A;--mr-ease:cubic-bezier(.22,.7,.18,1)}
+.mr-fita{display:none}
+.mr-palco.premium{background:radial-gradient(60% 50% at 50% 34%,rgba(232,196,106,.2),transparent 70%),radial-gradient(80% 70% at 50% 40%,#3a0b12,#0c0304 78%);
+  box-shadow:inset 0 0 0 1px rgba(232,196,106,.55),inset 0 0 0 6px rgba(12,3,4,.9),inset 0 0 0 7px rgba(232,196,106,.22),0 30px 70px -30px rgba(232,196,106,.35)}
+.mr-palco.premium .mr-marca{-webkit-text-stroke:2px rgba(232,196,106,.38);opacity:.7}
+.mr-palco.premium.entra .mr-marca{animation-name:mr-marca-ouro}
+@keyframes mr-marca-ouro{from{opacity:0;letter-spacing:.3em}to{opacity:.7;letter-spacing:0}}
+.mr-palco.premium .mr-feixe{background:linear-gradient(180deg,rgba(255,226,150,.42) 0%,rgba(255,214,120,.14) 45%,rgba(255,214,120,.04) 85%,transparent)}
+.mr-palco.premium .mr-feixe::after{opacity:.9;background-image:radial-gradient(1.6px 1.6px at 20% 30%,#ffd98a,transparent),radial-gradient(1.2px 1.2px at 65% 22%,#ffe7ad,transparent),radial-gradient(2px 2px at 42% 64%,#f3c766,transparent),radial-gradient(1.2px 1.2px at 78% 70%,#ffe2a0,transparent),radial-gradient(1.6px 1.6px at 30% 82%,#f7d27c,transparent)}
+.mr-palco.premium .mr-chao{background:radial-gradient(closest-side,rgba(232,196,106,.8),transparent)}
+.mr-palco.premium .mr-fita{display:inline-flex;align-items:center;gap:8px;position:absolute;top:18px;left:18px;z-index:3;padding:8px 14px 8px 12px;border-radius:999px;
+  background:linear-gradient(100deg,#8a6420,#f3d58a 35%,#c99a3c 55%,#f7e2a6 80%,#a87a2a);background-size:220% 100%;animation:mr-ouro 5s linear infinite;
+  color:#1a0e02;font:800 11px 'Barlow',sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.mr-palco.premium .mr-fita::before{content:'';width:12px;height:12px;background:currentColor;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+@keyframes mr-ouro{to{background-position:-220% 0}}
+.mr-palco.premium .mr-foto{bottom:68px}
+.mr-pontos{position:absolute;inset:0;z-index:2;pointer-events:none}
+.mr-ponto{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;
+  opacity:0;animation:mr-ponto-in .6s var(--mr-ease) both}
+.mr-ponto::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--mr-ouro);animation:mr-pulso 2s ease-out infinite}
+.mr-ponto-n{position:absolute;inset:7px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1c4,#e8c46a 45%,#a87a2a);color:#1a0e02;font:900 13px 'Barlow',sans-serif;box-shadow:0 0 0 2px rgba(12,3,4,.55),0 0 18px rgba(255,214,120,.75)}
+.mr-ponto-rot{position:absolute;left:calc(100% + 6px);top:50%;transform:translate(-6px,-50%);opacity:0;padding:5px 10px;border-radius:999px;background:rgba(12,3,4,.86);border:1px solid rgba(232,196,106,.6);color:var(--mr-ouro);font:800 11px 'Barlow',sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:opacity .25s,transform .25s;pointer-events:none}
+.mr-ponto:hover .mr-ponto-rot,.mr-ponto:focus-visible .mr-ponto-rot,.mr-ponto[aria-expanded="true"] .mr-ponto-rot{opacity:1;transform:translate(0,-50%)}
+.mr-ponto[aria-expanded="true"] .mr-ponto-n{background:#fff;box-shadow:0 0 0 3px var(--mr-ouro),0 0 24px rgba(255,214,120,.9)}
+.mr-ponto:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.mr-pontos.fixo .mr-ponto{animation:none;opacity:1}
+@keyframes mr-ponto-in{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes mr-pulso{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.7);opacity:0}}
+.mr-palco.sai .mr-pontos,.mr-palco.espera .mr-pontos{opacity:0}
+.mr-dtf{position:absolute;left:20px;top:50%;z-index:4;width:min(320px,46%);transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 20px 20px;border-radius:22px;text-align:center;
+  background:linear-gradient(160deg,rgba(40,14,10,.95),rgba(12,3,4,.96));border:1px solid rgba(232,196,106,.6);box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,236,180,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.mr-dtf[hidden]{display:none}
+.mr-dtf.abre{animation:mr-dtf-in .55s var(--mr-ease) both}
+@keyframes mr-dtf-in{from{opacity:0;transform:translateY(-50%) translateX(-16px) scale(.96)}to{opacity:1;transform:translateY(-50%)}}
+.mr-dtf-img{width:min(190px,70%);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--mr-ouro),0 0 0 6px rgba(232,196,106,.18),0 16px 34px rgba(0,0,0,.6)}
+.mr-dtf.abre .mr-dtf-img{animation:mr-dtf-img .9s var(--mr-ease) .1s both}
+@keyframes mr-dtf-img{from{opacity:0;transform:scale(.7) rotate(-12deg)}to{opacity:1;transform:none}}
+.mr-dtf-tag{display:inline-block;padding:4px 10px;border-radius:999px;background:linear-gradient(100deg,#c99a3c,#f3d58a,#c99a3c);color:#1a0e02;font:800 10px 'Barlow',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.mr-dtf-tit{display:block;margin-top:8px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:24px;line-height:1;color:#fff}
+.mr-dtf-txt{margin:8px 0 0;font-size:14px;line-height:1.5;color:#E2CFC6}
+.mr-dtf-x{position:absolute;top:10px;right:10px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(232,196,106,.4);background:rgba(12,3,4,.6);color:var(--mr-ouro);cursor:pointer}
+.mr-dtf-x:hover{background:var(--mr-ouro);color:#1a0e02}
+.mr-especial{display:flex;align-items:center;gap:18px;padding:16px 18px;border-radius:18px;border:1px solid rgba(232,196,106,.55);background:linear-gradient(100deg,rgba(232,196,106,.16),rgba(232,196,106,.03) 60%),#120507;box-shadow:inset 0 1px 0 rgba(255,236,180,.12)}
+.mr-especial[hidden]{display:none}
+.mr-esp-txt{flex:1;min-width:0}
+.mr-esp-txt span{display:block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:22px;line-height:1;background:linear-gradient(100deg,#f7e2a6,#c99a3c 60%,#f3d58a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mr-esp-txt p{margin:6px 0 0;font-size:14px;line-height:1.5;color:#D3BEC2}.mr-esp-txt b{color:#fff}
+.mr-esp-lista{flex:none;display:flex;gap:12px}
+.mr-esp-item{display:flex;flex-direction:column;align-items:center;gap:6px;width:104px;padding:0;border:0;background:none;color:#E2CFC6;font:700 11px/1.2 'Barlow',sans-serif;text-align:center;cursor:pointer}
+.mr-esp-item img{width:76px;height:76px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(232,196,106,.7),0 8px 18px rgba(0,0,0,.5);transition:transform .35s var(--mr-ease),box-shadow .35s}
+.mr-esp-item i{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-right:5px;border-radius:50%;background:var(--mr-ouro);color:#1a0e02;font-style:normal;font-size:10px;vertical-align:1px}
+.mr-esp-item:hover img,.mr-esp-item[aria-pressed="true"] img{transform:scale(1.07);box-shadow:0 0 0 3px var(--mr-ouro),0 0 22px rgba(255,214,120,.5)}
+.mr-cena.premium .mr-estampa{background:linear-gradient(100deg,#fff 0%,#f7e2a6 40%,#c99a3c 70%,#f3d58a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mr-cena.premium .mr-pedir{background:linear-gradient(100deg,#c99a3c,#f3d58a 45%,#c99a3c);background-size:200% 100%;animation:mr-ouro 4s linear infinite}
+.mr-card.especial{border-color:rgba(232,196,106,.6);background:linear-gradient(120deg,rgba(232,196,106,.14),rgba(28,11,15,.6) 60%)}
+.mr-card.especial:hover{border-color:var(--mr-ouro)}
+.mr-card-tag{display:inline-block;margin-bottom:5px;padding:2px 8px;border-radius:999px;background:var(--mr-ouro);color:#1a0e02;font:800 9px 'Barlow',sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase}
+.mr-cards.n4{grid-template-rows:repeat(4,1fr)}
+.mr-cards.n4 .mr-card img{height:118px}
+@media (max-width:980px){
+  .mr-corpo{grid-template-areas:"palco lado" "info info" "esp esp" "perso perso"}
+  .mr-especial{grid-area:esp;flex-direction:column;align-items:stretch;gap:12px;padding:14px}
+  .mr-esp-txt span{font-size:19px}
+  .mr-esp-lista{justify-content:center;gap:18px}
+  .mr-palco.premium .mr-fita{top:12px;left:12px;padding:6px 10px;font-size:9px;letter-spacing:.1em}
+  .mr-ponto{width:32px;height:32px;margin:-16px 0 0 -16px}.mr-ponto-n{inset:6px;font-size:11px}
+  .mr-ponto-rot{display:none}
+  .mr-palco.premium .mr-foto{bottom:56px}
+  .mr-palco.premium .mr-foto img.camisa{top:12%;bottom:2%;height:86%}
+  .mr-dtf{position:fixed;left:10px;right:10px;top:auto;bottom:max(10px,env(safe-area-inset-bottom));z-index:80;width:auto;max-width:520px;margin:0 auto;transform:none;flex-direction:row;align-items:center;gap:14px;padding:16px 40px 16px 14px;text-align:left;border-radius:20px;box-shadow:0 -10px 50px rgba(0,0,0,.7),0 0 0 100vmax rgba(0,0,0,.35)}
+  .mr-dtf.abre{animation-name:mr-dtf-up}
+  @keyframes mr-dtf-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .mr-dtf-img{flex:none;width:96px}
+  .mr-dtf-tit{font-size:20px;margin-top:6px}.mr-dtf-txt{font-size:13px;margin-top:4px;line-height:1.45}
+  .mr-dtf-tag{font-size:9px;padding:3px 8px}
+  .mr-dtf-x{top:8px;right:8px;width:28px;height:28px}
+  .mr-palco.com-dtf .mr-vistas{opacity:0;pointer-events:none}
+  .mr-cards.n4{grid-template-rows:none}.mr-cards.n4 .mr-card img{height:auto}
+  .mr-card-tag{font-size:7px;padding:2px 5px;margin-bottom:3px}
+}
 </style>
 <style id="estilos-costas">
 /* Costas legíveis (linha Legado): trocar frente/costas, lupa ao passar o mouse (computador),
@@ -993,7 +1074,7 @@ input[type=range].rot::-moz-range-thumb{width:16px;height:16px;border-radius:50%
           <strong style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; text-transform: uppercase; font-size: clamp(40px, 4.6vw, 60px); line-height: .92">Os maiores do Rio.<br><span style="color: #F9CA0D">No seu estilo.</span></strong>
         </div>
         <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px"><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: #F9CA0D; color: #0A0B0D; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase"><svg width="15" height="15" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round" aria-hidden="true"><path d="M38 14 L20 20 L4 44 L18 56 L26 50 L24 108 L96 108 L94 50 L102 56 L116 44 L100 20 L82 14 Q60 28 38 14Z"></path></svg>Modelagem única: oversized</span><span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 1.5px solid #F9CA0D; color: #F9CA0D; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Nome e número opcionais</span></div>
-        <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #D3BEC2">Uma homenagem aos quatro clubes mais tradicionais do Rio: <b style="color: #F4F5F2">Esquadrão Rubro Negro, O Glorioso, Gigante da Colina e Time de Guerreiros</b>. Quatro estampas por clube, em modelagem <b style="color: #F4F5F2">oversized</b>, pra vestir a paixão no dia a dia.</p></div>
+        <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #D3BEC2">Uma homenagem aos quatro clubes mais tradicionais do Rio: <b style="color: #F4F5F2">Esquadrão Rubro Negro, O Glorioso, Gigante da Colina e Time de Guerreiros</b>. Quatro estampas por clube e uma <b style="color: #E8C46A">edição especial do Mundial de 1981</b>, em modelagem <b style="color: #F4F5F2">oversized</b>, pra vestir a paixão no dia a dia.</p></div>
       </div>
       <div class="mr-cena mr-rv" data-estado="escolha">
         <div class="mr-escolha">
@@ -1014,12 +1095,22 @@ input[type=range].rot::-moz-range-thumb{width:16px;height:16px;border-radius:50%
                 <div class="mr-foto"></div>
                 <div class="mr-vistas" role="group" aria-label="Como ver a camisa"></div>
                 <span class="mr-seu-nome" aria-hidden="true">Opcional · Seu nome e número</span>
+                <span class="mr-fita" aria-hidden="true"></span>
+                <div class="mr-dtf" role="dialog" aria-modal="false" aria-labelledby="mr-dtf-tit" hidden>
+                  <button type="button" class="mr-dtf-x" aria-label="Fechar destaque"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+                  <img class="mr-dtf-img" alt="">
+                  <div><span class="mr-dtf-tag">Estampado em DTF Têxtil</span><b id="mr-dtf-tit" class="mr-dtf-tit"></b><p class="mr-dtf-txt"></p></div>
+                </div>
               </div>
               <div class="mr-info">
                 <div class="mr-titulo"><span class="mr-clube-nome"></span><strong class="mr-estampa"></strong><small class="mr-sub"></small></div>
                 <div class="mr-acoes">
                   <a class="mr-pedir" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path></svg>Quero a minha</a>
                 </div>
+              </div>
+              <div class="mr-especial" hidden>
+                <div class="mr-esp-txt"><span>Destaques em DTF Têxtil</span><p>Partes da camisa com <b>volume</b>, <b>relevo</b> e <b>acabamento premium</b>. Toque nos pontos dourados da foto ou abaixo.</p></div>
+                <div class="mr-esp-lista"></div>
               </div>
               <div class="mr-perso">
                 <span class="mr-perso-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></span>
@@ -1454,6 +1545,14 @@ mountDC(Component, {"accent": "#F9CA0D", "whatsapp": "+55 21 99090-1418"}, 'app-
   var CLUBES = [
     { k: 'flamengo', nome: 'Esquadrão Rubro Negro', de: 'do Esquadrão Rubro Negro', marca: 'Rubro Negro', cor: '#C8102E', video: true, estampas: [
       { k: 'fla-heranca', nome: 'Liberta - Rubro Negro', sub: 'Comemorativa às conquistas da Libertadores', foto: true },
+      // edição especial: vitrine dourada e pontos na camisa que abrem os destaques em DTF Têxtil
+      // (x/y em % da imagem: corpo = foto vestida, frente = mockup)
+      { k: 'fla-mundial', nome: 'Mundial 81 Eterno', sub: 'Edição especial que celebra o título mundial de 1981', corpo: true, especial: {
+        selo: 'Edição especial · Mundial 1981',
+        destaques: [
+          { k: 'escudo', img: 'fla-mundial-dtf-escudo.webp', tit: 'Escudo e estrelas dourados', txt: 'O escudo do peito e as três estrelas são estampados em DTF Têxtil: o dourado ganha volume, relevo ao toque e um brilho de alta definição.', corpo: [63, 47], frente: [66.5, 32] },
+          { k: '1981', img: 'fla-mundial-dtf-1981.webp', tit: 'Selo 1981 na barra', txt: 'O selo do ano do título, na barra da camisa, também sai em DTF Têxtil: contorno nítido, cor intensa e acabamento que se destaca do tecido.', corpo: [68.2, 92], frente: [72.3, 91.7] }
+        ] } },
       { k: 'fla-yamato', nome: 'Velha Guarda - Rubro Negro', sub: 'Estilo clássico que relembra as origens do clube', corpo: true },
       { k: 'fla-plumagem', nome: 'Plumagem clara - Rubro Negro', sub: 'Penas em tom sobre tom', corpo: true },
       { k: 'fla-territorio', nome: 'Território Rubro Negro', sub: 'Linhas topográficas', corpo: true }
@@ -1465,7 +1564,7 @@ mountDC(Component, {"accent": "#F9CA0D", "whatsapp": "+55 21 99090-1418"}, 'app-
       { k: 'bot-territorio', nome: 'Território Alvinegro', sub: 'Listras e linhas topográficas', corpo: true }
     ] },
     { k: 'vasco', nome: 'Gigante da Colina', de: 'do Gigante da Colina', marca: 'Gigante', cor: '#DADADA', video: true, estampas: [
-      { k: 'vas-territorio', nome: 'Território da Colina', sub: 'A faixa e São Januário', foto: true },
+      { k: 'vas-territorio', nome: 'Território da Colina', sub: 'O Almirante em letras na frente e em retrato nas costas', foto: true },
       { k: 'vas-yamato', nome: 'Velha Guarda Cruz Maltina', sub: 'Estilo clássico que relembra as origens do clube', corpo: true },
       { k: 'vas-heranca', nome: 'Liberta Cruz Maltina', sub: 'Comemorativa à conquista da Libertadores', corpo: true },
       { k: 'vas-trama', nome: 'Trama Clara Cruz Maltina', sub: 'Trama náutica em tom sobre tom', corpo: true }
@@ -1514,11 +1613,12 @@ mountDC(Component, {"accent": "#F9CA0D", "whatsapp": "+55 21 99090-1418"}, 'app-
   // troca a imagem do palco com um esmaecer suave
   function trocarFoto(src, alt, camisa, imediato) {
     var velha = fotoBox.querySelector('img:not(.sai)');
-    if (velha && velha.getAttribute('src') === src) return;
+    if (velha && velha.getAttribute('src') === src) { pontos(velha); return; }
     var nova = new Image();
     nova.alt = alt; nova.decoding = 'async'; nova.className = (camisa ? 'camisa ' : '') + (imediato ? '' : 'sai');
     var pronto = function () {
       fotoBox.appendChild(nova);
+      pontos(nova);
       if (imediato) { fotoBox.querySelectorAll('img').forEach(function (i) { if (i !== nova) i.remove(); }); return; }
       requestAnimationFrame(function () { requestAnimationFrame(function () {
         nova.classList.remove('sai');
@@ -1529,12 +1629,74 @@ mountDC(Component, {"accent": "#F9CA0D", "whatsapp": "+55 21 99090-1418"}, 'app-
     nova.src = src;
   }
 
+  // edição especial: pontos dourados sobre a camisa, no lugar exato de cada destaque em DTF Têxtil
+  var camada = document.createElement('div'); camada.className = 'mr-pontos'; fotoBox.appendChild(camada);
+  var dtf = $('.mr-dtf'), fotoAtual = null, celular = matchMedia('(max-width: 980px)');
+  function pontos(img, fixo) {
+    fotoAtual = img; camada.classList.toggle('fixo', !!fixo);
+    var c = CLUBES[atual.c], e = c && c.estampas[atual.e], esp = e && e.especial;
+    var lista = esp && img && img.naturalWidth ? esp.destaques.filter(function (d) { return d[atual.vista]; }) : [];
+    if (!lista.length) { camada.innerHTML = ''; return; }
+    var bw = img.clientWidth, bh = img.clientHeight, r = Math.min(bw / img.naturalWidth, bh / img.naturalHeight);
+    var rw = img.naturalWidth * r, rh = img.naturalHeight * r;
+    var x0 = img.offsetLeft + (bw - rw) / 2, y0 = img.offsetTop + (atual.vista === 'corpo' ? bh - rh : (bh - rh) / 2);
+    camada.innerHTML = lista.map(function (d, i) {
+      var p = d[atual.vista];
+      return '<button type="button" class="mr-ponto" data-d="' + esp.destaques.indexOf(d) + '" aria-expanded="false" aria-label="Ver destaque: ' + esc(d.tit) + '" style="left:' + (x0 + rw * p[0] / 100).toFixed(1) + 'px;top:' + (y0 + rh * p[1] / 100).toFixed(1) + 'px;animation-delay:' + (0.9 + i * 0.25) + 's,' + (0.9 + i * 0.25) + 's"><span class="mr-ponto-n">' + (i + 1) + '</span><span class="mr-ponto-rot">DTF Têxtil</span></button>';
+    }).join('');
+  }
+  function abrirDtf(i) {
+    var e = CLUBES[atual.c].estampas[atual.e], d = e.especial && e.especial.destaques[i];
+    if (!d) return;
+    // no celular o destaque abre como painel fixo no pé da tela (fora do palco, para ficar por cima de tudo)
+    var alvo = celular.matches ? document.body : palco;
+    if (dtf.parentNode !== alvo) alvo.appendChild(dtf);
+    dtf.querySelector('.mr-dtf-img').src = D + d.img;
+    dtf.querySelector('.mr-dtf-img').alt = 'Detalhe: ' + d.tit;
+    dtf.querySelector('.mr-dtf-tit').textContent = d.tit;
+    dtf.querySelector('.mr-dtf-txt').textContent = d.txt;
+    dtf.hidden = false; dtf.classList.remove('abre'); void dtf.offsetWidth; dtf.classList.add('abre');
+    camada.querySelectorAll('.mr-ponto').forEach(function (b) { b.setAttribute('aria-expanded', String(+b.dataset.d === i)); });
+    raiz.querySelectorAll('.mr-esp-item').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.d === i)); });
+    palco.classList.add('com-dtf');
+  }
+  function fecharDtf() {
+    if (dtf.hidden) return;
+    dtf.hidden = true; palco.classList.remove('com-dtf');
+    camada.querySelectorAll('.mr-ponto').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+    raiz.querySelectorAll('.mr-esp-item').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+  }
+  camada.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.mr-ponto'); if (!b) return;
+    ev.stopPropagation();
+    if (b.getAttribute('aria-expanded') === 'true') fecharDtf(); else abrirDtf(+b.dataset.d);
+  });
+  dtf.querySelector('.mr-dtf-x').addEventListener('click', fecharDtf);
+  document.addEventListener('click', function (ev) { if (!dtf.hidden && !ev.target.closest('.mr-dtf, .mr-ponto, .mr-esp-item')) fecharDtf(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') fecharDtf(); });
+  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (fotoAtual && fotoAtual.isConnected) pontos(fotoAtual, true); }, 120); });
+  $('.mr-esp-lista').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.mr-esp-item'); if (!b) return;
+    var i = +b.dataset.d;
+    if (atual.vista === 'costas') { atual.vista = 'corpo'; desenhar(); }
+    var r = palco.getBoundingClientRect();
+    if (r.top < 60 || r.bottom > innerHeight) palco.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    abrirDtf(i);
+  });
+
   function desenhar(imediato) {
-    var c = CLUBES[atual.c], e = c.estampas[atual.e];
+    var c = CLUBES[atual.c], e = c.estampas[atual.e], esp = e.especial;
+    fecharDtf();
+    palco.classList.toggle('premium', !!esp); cena.classList.toggle('premium', !!esp);
+    $('.mr-fita').textContent = esp ? esp.selo : '';
+    var bloco = $('.mr-especial'); bloco.hidden = !esp;
+    $('.mr-esp-lista').innerHTML = esp ? esp.destaques.map(function (d, i) {
+      return '<button type="button" class="mr-esp-item" data-d="' + i + '" aria-pressed="false"><img src="' + D + d.img + '" alt="" loading="lazy"><span><i>' + (i + 1) + '</i>' + esc(d.tit) + '</span></button>';
+    }).join('') : '';
     if (vistas(e).indexOf(atual.vista) < 0) atual.vista = vistas(e)[0];
     palco.style.setProperty('--cor', c.cor); cena.style.setProperty('--cor', c.cor);
     palco.classList.toggle('costas', atual.vista === 'costas');
-    $('.mr-marca').textContent = c.marca;
+    $('.mr-marca').textContent = esp ? 'Mundial' : c.marca;
     trocarFoto(imagem(c, e, atual.vista), (atual.vista === 'corpo' ? 'Modelo vestindo a camisa ' : 'Camisa ') + e.nome + ' ' + c.de + (atual.vista === 'costas' ? ', costas' : ''), atual.vista !== 'corpo', imediato);
     $('.mr-clube-nome').textContent = c.nome;
     $('.mr-estampa').textContent = e.nome;
@@ -1548,10 +1710,11 @@ mountDC(Component, {"accent": "#F9CA0D", "whatsapp": "+55 21 99090-1418"}, 'app-
     var html = '', k = 0;
     c.estampas.forEach(function (x, i) {
       if (i === atual.e) return;
-      html += '<button type="button" class="mr-card" data-e="' + i + '" style="animation-delay:' + (0.45 + k++ * 0.1) + 's"><img src="' + miniatura(c, x) + '" alt=""><span><b>' + esc(x.nome) + '</b><small>' + esc(x.sub) + '</small></span></button>';
+      html += '<button type="button" class="mr-card' + (x.especial ? ' especial' : '') + '" data-e="' + i + '" style="animation-delay:' + (0.45 + k++ * 0.1) + 's"><img src="' + miniatura(c, x) + '" alt=""><span>' + (x.especial ? '<i class="mr-card-tag">Edição especial</i>' : '') + '<b>' + esc(x.nome) + '</b><small>' + esc(x.sub) + '</small></span></button>';
     });
-    for (; k < 3; k++) html += '<div class="mr-card breve" style="animation-delay:' + (0.45 + k * 0.1) + 's"><span class="mr-silueta" aria-hidden="true"></span><span><b>Em breve</b><small>Nova estampa ' + esc(c.dome) + '</small></span></div>';
+    for (; k < 3; k++) html += '<div class="mr-card breve" style="animation-delay:' + (0.45 + k * 0.1) + 's"><span class="mr-silueta" aria-hidden="true"></span><span><b>Em breve</b><small>Nova estampa ' + esc(c.de) + '</small></span></div>';
     $('.mr-cards').innerHTML = html;
+    $('.mr-cards').classList.toggle('n4', k > 3);
     requestAnimationFrame(function () { raiz.querySelectorAll('.mr-card').forEach(function (el) { el.classList.add('mostra'); }); });
   }
 
@@ -1649,7 +1812,7 @@ mountDC(Component, {"accent": "#F9CA0D", "whatsapp": "+55 21 99090-1418"}, 'app-
     alturaDe(function () { vitrine.hidden = true; escolha.hidden = false; cena.dataset.estado = 'escolha'; });
     videos.forEach(function (v) { v.play().catch(function () {}); });
     if (!calmo && escolha.animate) escolha.animate([{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.22,.7,.18,1)' });
-    atual.c = -1;
+    atual.c = -1; fecharDtf(); cena.classList.remove('premium');
   }
 
   botoes.forEach(function (b, n) { b.addEventListener('click', function () { abrir(n); }); });
@@ -1675,7 +1838,7 @@ mountDC(Component, {"accent": "#F9CA0D", "whatsapp": "+55 21 99090-1418"}, 'app-
   // as camisas do clube quando ele é aberto
   var carregadas = {};
   function precarregar(srcs) { srcs.forEach(function (u) { if (!carregadas[u]) { carregadas[u] = new Image(); carregadas[u].src = u; } }); }
-  function precarregarClube(c) { precarregar(c.estampas.reduce(function (l, e) { return (e.k ? l.concat([D + e.k + '-frente.webp', D + e.k + '-costas.webp']) : l).concat(e.corpo ? [fotoCorpo(c, e)] : []); }, [])); }
+  function precarregarClube(c) { precarregar(c.estampas.reduce(function (l, e) { return (e.k ? l.concat([D + e.k + '-frente.webp', D + e.k + '-costas.webp']) : l).concat(e.corpo ? [fotoCorpo(c, e)] : []).concat(e.especial ? e.especial.destaques.map(function (d) { return D + d.img; }) : []); }, [])); }
   if ('IntersectionObserver' in window) {
     var io2 = new IntersectionObserver(function (es) {
       if (es.some(function (e) { return e.isIntersecting; })) { precarregar(CLUBES.map(function (c) { return D + 'modelo-' + c.k + '.webp'; })); io2.disconnect(); }
