@@ -267,6 +267,7 @@ input[type=range].rot::-moz-range-thumb{width:16px;height:16px;border-radius:50%
 }
 /* edição especial (Mundial 81): vitrine dourada, pontos na camisa e destaques em DTF Têxtil */
 .mr,.mr-dtf{--mr-ouro:#E8C46A;--mr-ease:cubic-bezier(.22,.7,.18,1)}
+.mr-dtf{font-family:'Barlow',sans-serif;color:#F4F5F2}
 .mr-fita{display:none}
 .mr-palco.premium{background:radial-gradient(60% 50% at 50% 34%,rgba(232,196,106,.2),transparent 70%),radial-gradient(80% 70% at 50% 40%,#3a0b12,#0c0304 78%);
   box-shadow:inset 0 0 0 1px rgba(232,196,106,.55),inset 0 0 0 6px rgba(12,3,4,.9),inset 0 0 0 7px rgba(232,196,106,.22),0 30px 70px -30px rgba(232,196,106,.35)}
@@ -331,7 +332,7 @@ input[type=range].rot::-moz-range-thumb{width:16px;height:16px;border-radius:50%
   .mr-esp-txt span{font-size:19px}
   .mr-esp-lista{justify-content:center;gap:18px}
   .mr-palco.premium .mr-fita{top:12px;left:12px;padding:6px 10px;font-size:9px;letter-spacing:.1em}
-  .mr-ponto{width:32px;height:32px;margin:-16px 0 0 -16px}.mr-ponto-n{inset:6px;font-size:11px}
+  .mr-ponto{width:24px;height:24px;margin:-12px 0 0 -12px}.mr-ponto-n{inset:3px;font-size:10px}
   .mr-ponto-rot{display:none}
   .mr-palco.premium .mr-foto{bottom:56px}
   .mr-palco.premium .mr-foto img.camisa{top:12%;bottom:2%;height:86%}
@@ -1552,8 +1553,10 @@ mountDC(Component, {"accent": "#F9CA0D", "whatsapp": "+55 21 99090-1418"}, 'app-
       { k: 'fla-mundial', nome: 'Mundial 81 Eterno', sub: 'Edição especial que celebra o título mundial de 1981', corpo: true, semPerso: true, especial: {
         selo: 'Edição especial · Mundial 1981',
         destaques: [
-          { k: 'escudo', img: 'fla-mundial-dtf-escudo.webp', tit: 'Escudo e estrelas dourados', txt: 'O escudo do peito e as três estrelas são estampados em DTF Têxtil: o dourado ganha volume, relevo ao toque e um brilho de alta definição.', corpo: [63, 47], frente: [66.5, 32] },
-          { k: '1981', img: 'fla-mundial-dtf-1981.webp', tit: 'Selo 1981 na barra', txt: 'O selo do ano do título, na barra da camisa, também sai em DTF Têxtil: contorno nítido, cor intensa e acabamento que se destaca do tecido.', corpo: [68.2, 92], frente: [72.3, 91.7] }
+          // x/y = borda direita do elemento; o ponto fica ao lado, sem cobrir a estampa
+          { k: '81', img: 'fla-mundial-dtf-81.webp', tit: 'Emblema 81 Eterno', txt: 'O emblema do peito, com o 81 dourado e o Eterno em vermelho, é estampado em DTF Têxtil: traço em relevo, volume ao toque e cores vivas.', corpo: [38.4, 45.8], frente: [41.4, 29.7] },
+          { k: 'escudo', img: 'fla-mundial-dtf-escudo.webp', tit: 'Escudo e estrelas dourados', txt: 'O escudo do peito e as três estrelas são estampados em DTF Têxtil: o dourado ganha volume, relevo ao toque e um brilho de alta definição.', corpo: [69.4, 47], frente: [72.7, 32] },
+          { k: '1981', img: 'fla-mundial-dtf-1981.webp', tit: 'Selo 1981 na barra', txt: 'O selo do ano do título, na barra da camisa, também sai em DTF Têxtil: contorno nítido, cor intensa e acabamento que se destaca do tecido.', corpo: [72.9, 92.1], frente: [76.6, 91.7] }
         ] } },
       { k: 'fla-yamato', nome: 'Velha Guarda - Rubro Negro', sub: 'Estilo clássico que relembra as origens do clube', corpo: true },
       { k: 'fla-plumagem', nome: 'Plumagem clara - Rubro Negro', sub: 'Penas em tom sobre tom', corpo: true },
@@ -1641,10 +1644,11 @@ mountDC(Component, {"accent": "#F9CA0D", "whatsapp": "+55 21 99090-1418"}, 'app-
     if (!lista.length) { camada.innerHTML = ''; return; }
     var bw = img.clientWidth, bh = img.clientHeight, r = Math.min(bw / img.naturalWidth, bh / img.naturalHeight);
     var rw = img.naturalWidth * r, rh = img.naturalHeight * r;
+    var raio = celular.matches ? 12 : 19; // metade do ponto: ele fica à direita da borda do elemento
     var x0 = img.offsetLeft + (bw - rw) / 2, y0 = img.offsetTop + (atual.vista === 'corpo' ? bh - rh : (bh - rh) / 2);
     camada.innerHTML = lista.map(function (d, i) {
       var p = d[atual.vista];
-      return '<button type="button" class="mr-ponto" data-d="' + esp.destaques.indexOf(d) + '" aria-expanded="false" aria-label="Ver destaque: ' + esc(d.tit) + '" style="left:' + (x0 + rw * p[0] / 100).toFixed(1) + 'px;top:' + (y0 + rh * p[1] / 100).toFixed(1) + 'px;animation-delay:' + (0.9 + i * 0.25) + 's,' + (0.9 + i * 0.25) + 's"><span class="mr-ponto-n">' + (i + 1) + '</span><span class="mr-ponto-rot">DTF Têxtil</span></button>';
+      return '<button type="button" class="mr-ponto" data-d="' + esp.destaques.indexOf(d) + '" aria-expanded="false" aria-label="Ver destaque: ' + esc(d.tit) + '" style="left:' + (x0 + rw * p[0] / 100 + raio + 4).toFixed(1) + 'px;top:' + (y0 + rh * p[1] / 100).toFixed(1) + 'px;animation-delay:' + (0.9 + i * 0.25) + 's"><span class="mr-ponto-n">' + (i + 1) + '</span><span class="mr-ponto-rot">DTF Têxtil</span></button>';
     }).join('');
   }
   function abrirDtf(i) {
