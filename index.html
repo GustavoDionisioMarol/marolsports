@@ -210,6 +210,8 @@ input[type=range].rot::-moz-range-thumb{width:16px;height:16px;border-radius:50%
 .mr-perso-ver:hover{background:#F9CA0D;color:#0A0B0D}
 .mr-seu-nome{position:absolute;left:50%;top:18%;z-index:3;transform:translate(-50%,8px);padding:7px 14px;border-radius:999px;background:#F9CA0D;color:#0A0B0D;font:800 12px 'Barlow',sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .4s ease,transform .4s ease}
 .mr-palco.costas .mr-seu-nome{opacity:1;transform:translate(-50%,0)}
+.mr-palco.sem-perso .mr-seu-nome{display:none}
+.mr-perso[hidden]{display:none!important}
 @media (max-width:980px){.mr-perso{grid-area:perso;flex-wrap:wrap;gap:12px;padding:14px}.mr-perso-ver{margin-left:0}.mr-perso b{font-size:19px}.mr-seu-nome{top:12%;font-size:11px}}
 .mr-info{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .mr-titulo{display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -1547,7 +1549,7 @@ mountDC(Component, {"accent": "#F9CA0D", "whatsapp": "+55 21 99090-1418"}, 'app-
       { k: 'fla-heranca', nome: 'Liberta - Rubro Negro', sub: 'Comemorativa às conquistas da Libertadores', foto: true },
       // edição especial: vitrine dourada e pontos na camisa que abrem os destaques em DTF Têxtil
       // (x/y em % da imagem: corpo = foto vestida, frente = mockup)
-      { k: 'fla-mundial', nome: 'Mundial 81 Eterno', sub: 'Edição especial que celebra o título mundial de 1981', corpo: true, especial: {
+      { k: 'fla-mundial', nome: 'Mundial 81 Eterno', sub: 'Edição especial que celebra o título mundial de 1981', corpo: true, semPerso: true, especial: {
         selo: 'Edição especial · Mundial 1981',
         destaques: [
           { k: 'escudo', img: 'fla-mundial-dtf-escudo.webp', tit: 'Escudo e estrelas dourados', txt: 'O escudo do peito e as três estrelas são estampados em DTF Têxtil: o dourado ganha volume, relevo ao toque e um brilho de alta definição.', corpo: [63, 47], frente: [66.5, 32] },
@@ -1590,7 +1592,7 @@ mountDC(Component, {"accent": "#F9CA0D", "whatsapp": "+55 21 99090-1418"}, 'app-
   var vistas = function (e) { return (e.foto || e.corpo ? ['corpo'] : []).concat(e.k ? ['frente', 'costas'] : []); };
   var imagem = function (c, e, vista) { return vista === 'corpo' ? fotoCorpo(c, e) : D + e.k + '-' + vista + '.webp'; };
   var miniatura = function (c, e) { return fotoCorpo(c, e) || D + e.k + '-frente.webp'; };
-  var zap = function (c, e) { return 'https://wa.me/' + NUM + '?text=' + encodeURIComponent('Olá, Marol Store! Quero a camisa ' + e.nome + ' ' + c.de + ', da coleção Maiores do Rio. Personalização (opcional, com pequeno acréscimo): nome ____ / número ____ ou sem personalização'); };
+  var zap = function (c, e) { return 'https://wa.me/' + NUM + '?text=' + encodeURIComponent('Olá, Marol Store! Quero a camisa ' + e.nome + ' ' + c.de + ', da coleção Maiores do Rio.' + (e.semPerso ? '' : ' Personalização (opcional, com pequeno acréscimo): nome ____ / número ____ ou sem personalização')); };
 
   $('.mr-escudos').innerHTML = CLUBES.map(function (c, n) {
     // clube com vídeo (video-<clube>.mp4): passa ao fundo do escudo, escurecido
@@ -1688,6 +1690,8 @@ mountDC(Component, {"accent": "#F9CA0D", "whatsapp": "+55 21 99090-1418"}, 'app-
     var c = CLUBES[atual.c], e = c.estampas[atual.e], esp = e.especial;
     fecharDtf();
     palco.classList.toggle('premium', !!esp); cena.classList.toggle('premium', !!esp);
+    // semPerso: estampa sem nome e número nas costas (ex.: Mundial 81)
+    palco.classList.toggle('sem-perso', !!e.semPerso); $('.mr-perso').hidden = !!e.semPerso;
     $('.mr-fita').textContent = esp ? esp.selo : '';
     var bloco = $('.mr-especial'); bloco.hidden = !esp;
     $('.mr-esp-lista').innerHTML = esp ? esp.destaques.map(function (d, i) {
