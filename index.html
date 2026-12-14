@@ -208,11 +208,17 @@ input[type=range].rot::-moz-range-thumb{width:16px;height:16px;border-radius:50%
 .mr-perso p{margin:5px 0 0;font-size:14px;line-height:1.5;color:#D3BEC2}.mr-perso strong{color:#fff}
 .mr-perso-ver{flex:none;margin-left:auto;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #F9CA0D;background:none;color:#F9CA0D;font:700 13px 'Barlow',sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 .mr-perso-ver:hover{background:#F9CA0D;color:#0A0B0D}
-.mr-seu-nome{position:absolute;left:50%;top:18%;z-index:3;transform:translate(-50%,8px);padding:7px 14px;border-radius:999px;background:#F9CA0D;color:#0A0B0D;font:800 12px 'Barlow',sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .4s ease,transform .4s ease}
-.mr-palco.costas .mr-seu-nome{opacity:1;transform:translate(-50%,0)}
-.mr-palco.sem-perso .mr-seu-nome{display:none}
+.mr-perso-rot{position:absolute;z-index:3;padding:7px 14px;border:0;border-radius:999px;background:#F9CA0D;color:#0A0B0D;font:800 12px 'Barlow',sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.45);cursor:pointer;pointer-events:auto;animation:mr-ponto-in .6s var(--mr-ease) .5s both}
+.mr-perso-linha{position:absolute;z-index:2;width:0;border-left:2px dashed rgba(249,202,13,.85);filter:drop-shadow(0 0 3px rgba(0,0,0,.8));transform-origin:top;animation:mr-linha .6s var(--mr-ease) .8s both}
+@keyframes mr-linha{from{transform:scaleY(0)}to{transform:none}}
+.mr-ponto.perso{animation-delay:1.1s}
+.mr-ponto.perso::before{border-color:#F9CA0D}
+.mr-ponto.perso .mr-ponto-n{background:#F9CA0D;color:#0A0B0D;box-shadow:0 0 0 2px rgba(12,3,4,.55),0 0 16px rgba(249,202,13,.7)}
+.mr-pontos.fixo .mr-perso-rot,.mr-pontos.fixo .mr-perso-linha{animation:none}
+.mr-perso.pisca{animation:mr-pisca 1.2s ease 2}
+@keyframes mr-pisca{50%{box-shadow:0 0 0 3px #F9CA0D,0 0 30px rgba(249,202,13,.45)}}
 .mr-perso[hidden]{display:none!important}
-@media (max-width:980px){.mr-perso{grid-area:perso;flex-wrap:wrap;gap:12px;padding:14px}.mr-perso-ver{margin-left:0}.mr-perso b{font-size:19px}.mr-seu-nome{top:12%;font-size:11px}}
+@media (max-width:980px){.mr-perso{grid-area:perso;flex-wrap:wrap;gap:12px;padding:14px}.mr-perso-ver{margin-left:0}.mr-perso b{font-size:19px}.mr-perso-rot{padding:5px 10px;font-size:10px;letter-spacing:.06em}}
 .mr-info{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .mr-titulo{display:flex;flex-direction:column;gap:4px;min-width:0}
 .mr-clube-nome{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mr-am)}
@@ -1097,7 +1103,6 @@ input[type=range].rot::-moz-range-thumb{width:16px;height:16px;border-radius:50%
                 <span class="mr-lampada" aria-hidden="true"></span><span class="mr-feixe" aria-hidden="true"></span><span class="mr-chao" aria-hidden="true"></span>
                 <div class="mr-foto"></div>
                 <div class="mr-vistas" role="group" aria-label="Como ver a camisa"></div>
-                <span class="mr-seu-nome" aria-hidden="true">Opcional · Seu nome e número</span>
                 <span class="mr-fita" aria-hidden="true"></span>
                 <div class="mr-dtf" role="dialog" aria-modal="false" aria-labelledby="mr-dtf-tit" hidden>
                   <button type="button" class="mr-dtf-x" aria-label="Fechar destaque"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
@@ -1641,7 +1646,9 @@ mountDC(Component, {"accent": "#F9CA0D", "whatsapp": "+55 21 99090-1418"}, 'app-
     fotoAtual = img; camada.classList.toggle('fixo', !!fixo);
     var c = CLUBES[atual.c], e = c && c.estampas[atual.e], esp = e && e.especial;
     var lista = esp && img && img.naturalWidth ? esp.destaques.filter(function (d) { return d[atual.vista]; }) : [];
-    if (!lista.length) { camada.innerHTML = ''; return; }
+    // costas de estampa com personalização: ponto ao lado de onde vai o número, ligado à etiqueta no alto do palco
+    var perso = e && !e.semPerso && atual.vista === 'costas' && img && img.naturalWidth;
+    if (!lista.length && !perso) { camada.innerHTML = ''; return; }
     var bw = img.clientWidth, bh = img.clientHeight, r = Math.min(bw / img.naturalWidth, bh / img.naturalHeight);
     var rw = img.naturalWidth * r, rh = img.naturalHeight * r;
     var raio = celular.matches ? 12 : 19; // metade do ponto: ele fica à direita da borda do elemento
@@ -1650,6 +1657,17 @@ mountDC(Component, {"accent": "#F9CA0D", "whatsapp": "+55 21 99090-1418"}, 'app-
       var p = d[atual.vista];
       return '<button type="button" class="mr-ponto" data-d="' + esp.destaques.indexOf(d) + '" aria-expanded="false" aria-label="Ver destaque: ' + esc(d.tit) + '" style="left:' + (x0 + rw * p[0] / 100 + raio + 4).toFixed(1) + 'px;top:' + (y0 + rh * p[1] / 100).toFixed(1) + 'px;animation-delay:' + (0.9 + i * 0.25) + 's"><span class="mr-ponto-n">' + (i + 1) + '</span><span class="mr-ponto-rot">DTF Têxtil</span></button>';
     }).join('');
+    if (perso) {
+      // o número fica no centro das costas (~44% da altura); o ponto vai logo à direita dele
+      var px = x0 + rw * 0.64 + raio + 4, py = y0 + rh * 0.44, topo = celular.matches ? 6 : 10;
+      camada.insertAdjacentHTML('beforeend',
+        '<span class="mr-perso-linha" style="left:' + px.toFixed(1) + 'px;top:' + (topo + 14) + 'px;height:' + Math.max(0, py - raio - topo - 14).toFixed(1) + 'px"></span>' +
+        '<button type="button" class="mr-perso-rot" style="top:' + topo + 'px">Opcional · Seu nome e número</button>' +
+        '<button type="button" class="mr-ponto perso" aria-label="Personalização opcional: seu nome e número nas costas" style="left:' + px.toFixed(1) + 'px;top:' + py.toFixed(1) + 'px"><span class="mr-ponto-n">#</span></button>');
+      // etiqueta centrada na linha, sem sair do palco
+      var rot = camada.querySelector('.mr-perso-rot'), w = rot.offsetWidth, W = camada.clientWidth;
+      rot.style.left = Math.max(8, Math.min(W - w - 8, px - w / 2)).toFixed(1) + 'px';
+    }
   }
   function abrirDtf(i) {
     var e = CLUBES[atual.c].estampas[atual.e], d = e.especial && e.especial.destaques[i];
@@ -1673,6 +1691,11 @@ mountDC(Component, {"accent": "#F9CA0D", "whatsapp": "+55 21 99090-1418"}, 'app-
     raiz.querySelectorAll('.mr-esp-item').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
   }
   camada.addEventListener('click', function (ev) {
+    var pp = ev.target.closest('.mr-ponto.perso, .mr-perso-rot');
+    if (pp) {
+      var q = $('.mr-perso'); q.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      q.classList.remove('pisca'); void q.offsetWidth; q.classList.add('pisca'); return;
+    }
     var b = ev.target.closest('.mr-ponto'); if (!b) return;
     ev.stopPropagation();
     if (b.getAttribute('aria-expanded') === 'true') fecharDtf(); else abrirDtf(+b.dataset.d);
